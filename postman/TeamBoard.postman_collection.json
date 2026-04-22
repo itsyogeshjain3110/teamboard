@@ -1,0 +1,473 @@
+{
+	"info": {
+		"_postman_id": "f0668cd9-d327-47a8-a263-589d4b31cd81",
+		"name": "TeamBoard",
+		"description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "54206004",
+		"_collection_link": "https://itsyogeshjain3110-4270190.postman.co/workspace/Yogesh-Jain's-Workspace~b81addde-c9c8-4dbf-834f-ea8e09729eaa/collection/54206004-f0668cd9-d327-47a8-a263-589d4b31cd81?action=share&source=collection_link&creator=54206004"
+	},
+	"item": [
+		{
+			"name": "Register a new company",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "content-type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"acmecorp\",\n    \"password\": \"securepass123\",\n    \"company_name\": \"Acme Corp\",\n    \"email\": \"dev@acmecorp.com\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/auth/register/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"auth",
+						"register",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Reister with duplicate username",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "content-type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"acmecorp\",\n    \"password\": \"securepass123\",\n    \"company_name\": \"Acme Corp\",\n    \"email\": \"dev@acmecorp.com\"\n}"
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/auth/register/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"auth",
+						"register",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login with valid credentials",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "content-type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"acmecorp\",\n  \"password\": \"securepass123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/auth/login/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"auth",
+						"login",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login with wrong password",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "content-type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"username\": \"acmecorp\",\n  \"password\": \"securepass1234\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/auth/login/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"auth",
+						"login",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Quer KB - no token",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc2Nzk0NjkzLCJpYXQiOjE3NzY3OTQzOTMsImp0aSI6IjVjMTgzYmY0MjU2NTQzMTJhMTA3MWE1NmYwMTExYzY1IiwidXNlcl9pZCI6IjEifQ.WWChJIHNZ0VPUxwAIOLB6qj2-p_RAGwdxHT5Qi5-znc",
+						"disabled": true
+					},
+					{
+						"key": "content-type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"search\": \"database\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/kb/query/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"kb",
+						"query",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Query KB - valid token, keyword with results",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc2ODc5Mjk0LCJpYXQiOjE3NzY4Nzg5OTQsImp0aSI6IjY1NWM2YjYzN2NhODRlMTA4ODcxOWRhZjE1ZmJjNTI0IiwidXNlcl9pZCI6IjEifQ.gT9h0NKmm1PLIHH17S3BI1vZxxxi9E7RnMZ3iircSTQ"
+					},
+					{
+						"key": "content-type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"search\": \"api\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/kb/query/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"kb",
+						"query",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Query KB - valid token, no matching results",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc2ODc5Mjk0LCJpYXQiOjE3NzY4Nzg5OTQsImp0aSI6IjY1NWM2YjYzN2NhODRlMTA4ODcxOWRhZjE1ZmJjNTI0IiwidXNlcl9pZCI6IjEifQ.gT9h0NKmm1PLIHH17S3BI1vZxxxi9E7RnMZ3iircSTQ"
+					},
+					{
+						"key": "content-type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"search\": \"atomic\"\n}"
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/kb/query/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"kb",
+						"query",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Query KB - missing search field",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc2ODc5Mjk0LCJpYXQiOjE3NzY4Nzg5OTQsImp0aSI6IjY1NWM2YjYzN2NhODRlMTA4ODcxOWRhZjE1ZmJjNTI0IiwidXNlcl9pZCI6IjEifQ.gT9h0NKmm1PLIHH17S3BI1vZxxxi9E7RnMZ3iircSTQ"
+					},
+					{
+						"key": "content-type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/kb/query/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"kb",
+						"query",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Usage summary - CLIENT token",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc2ODc5Mjk0LCJpYXQiOjE3NzY4Nzg5OTQsImp0aSI6IjY1NWM2YjYzN2NhODRlMTA4ODcxOWRhZjE1ZmJjNTI0IiwidXNlcl9pZCI6IjEifQ.gT9h0NKmm1PLIHH17S3BI1vZxxxi9E7RnMZ3iircSTQ"
+					},
+					{
+						"key": "content-type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/admin/usage-summary/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"admin",
+						"usage-summary",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Register a new company - Mark Its user as admin through pgadmin",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"acmecorpAdmin\",\n    \"password\": \"securepass123Admin\",\n    \"company_name\": \"Acme Corp Admin\",\n    \"email\": \"admin@acmecorp.com\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/auth/register/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"auth",
+						"register",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Usage summary - Admin token",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "authorization",
+						"value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzc2ODgwNjg0LCJpYXQiOjE3NzY4ODAzODQsImp0aSI6IjMxZGRlMmUxOTBmMjQ0ZDg5MDUwYmRiNzVjNWQxNzI2IiwidXNlcl9pZCI6IjIifQ.T912jkET2I3YsOmr2pjFlJtoyW5lDW53Gjv2k6vxHZ8"
+					},
+					{
+						"key": "content-type",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "http://127.0.0.1:8000/api/admin/usage-summary/",
+					"protocol": "http",
+					"host": [
+						"127",
+						"0",
+						"0",
+						"1"
+					],
+					"port": "8000",
+					"path": [
+						"api",
+						"admin",
+						"usage-summary",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Verify QuerLog created(Check in Docs Option))",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "?image",
+					"query": [
+						{
+							"key": "image",
+							"value": null
+						}
+					]
+				},
+				"description": "<img src=\"https://content.pstmn.io/043c51ec-257a-457d-9609-c68136c51959/aW1hZ2UucG5n\" alt=\"Query%20Log%20Created\" width=\"1848\" height=\"981\">"
+			},
+			"response": []
+		}
+	]
+}
